@@ -6,7 +6,7 @@ import { SiteHeader, SiteFooter } from '@/components/Site';
 import { naira } from '@/components/ui';
 import { SERVICE_FEE_PCT } from '@/lib/site';
 
-const PERIODS = [['Daily', 1, 'One day sorted, for busy lecture days.'], ['Weekly', 7, 'Seven days of meals in one transfer.'], ['Monthly', 30, 'Thirty days planned around your allowance.'], ['Custom', 14, 'Your own dates, up to 62 days.']];
+const PERIODS = [['Daily', 1, 'One day sorted, for the general public.'], ['Weekly', 7, 'Seven days of meals in one transfer.'], ['Monthly', 30, 'Thirty days planned around your budget.'], ['Custom', 14, 'Your own dates, up to 62 days.']];
 
 function Counter({ value }) {
   const [n, setN] = useState(value);

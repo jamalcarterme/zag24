@@ -6,46 +6,25 @@ import { CalendarDays, Check, ChefHat, ShoppingBag, SlidersHorizontal, Utensils,
 import { SiteHeader, SiteFooter } from '@/components/Site';
 import Backdrop from '@/components/Backdrop';
 import { Logo } from '@/components/ui';
+import FoodPlate from '@/components/FoodPlate';
 
 const wrap = 'mx-auto max-w-6xl px-5 py-16';
 const title = 'mb-8 max-w-xl text-3xl md:text-4xl';
-const week = [['Mon', 'Jollof rice and chicken', '₦2,500'], ['Tue', 'Beans and plantain', '₦1,500'], ['Wed', 'Egusi and pounded yam', '₦3,000']];
-
-function Phone() {
-  const [screen, setScreen] = useState(0);
-  useEffect(() => { const t = setInterval(() => setScreen((s) => 1 - s), 5000); return () => clearInterval(t); }, []);
+/* Hero story: the background plate opens first, then this one, then the logo closes it. */
+function Story() {
+  const [run, setRun] = useState(0), [end, setEnd] = useState(false);
+  useEffect(() => { setEnd(false); const t = setTimeout(() => setEnd(true), run ? 4500 : 6500); return () => clearTimeout(t); }, [run]);
   return (
-    <div role="img" aria-label="Preview of the Zag24 app showing a meal plan and pricing" className="mx-auto w-72 rounded-[2.75rem] border-[10px] border-[#3d1a63] bg-cream shadow-2xl shadow-black/50">
-      <div className="mx-auto h-5 w-28 rounded-b-2xl bg-plum" />
-      <div className="space-y-3 p-4">
-        <div className="flex items-center justify-between"><Logo className="h-8" /><span className="grid h-8 w-8 place-items-center rounded-full bg-zest text-xs font-bold">You</span></div>
-        <div className="min-h-[26rem]"><AnimatePresence mode="wait">
-          {screen === 0 ? (
-            <motion.div key="plan" exit={{ opacity: 0, x: -30 }} className="space-y-3">
-              <p className="font-brand text-lg font-semibold">Your meal plan</p>
-              <div className="flex gap-1 text-xs">{['Daily', 'Weekly', 'Monthly', 'Custom'].map((p) => <span key={p} className={`rounded-full px-2.5 py-1 ${p === 'Weekly' ? 'bg-plum text-white' : 'bg-white'}`}>{p}</span>)}</div>
-              {week.map(([d, name, price], i) => (
-                <motion.div key={d} initial={{ opacity: 0, x: 30 }} animate={{ opacity: 1, x: 0 }} transition={{ delay: 0.2 + i * 0.2 }} className="flex items-center gap-2 rounded-2xl bg-white p-2.5">
-                  <span className="grid h-10 w-10 shrink-0 place-items-center rounded-xl bg-plum font-brand text-xs text-zest">{d}</span>
-                  <span className="text-xs"><b className="block">{name}</b>{price}</span></motion.div>))}
-              <div className="rounded-2xl bg-plum p-3 text-white"><div className="flex justify-between text-xs"><span>3 meals</span><b>₦7,000</b></div>
-                <div className="my-2 h-1.5 rounded-full bg-white/20"><motion.div initial={{ width: 0 }} animate={{ width: '70%' }} transition={{ delay: 0.9, duration: 0.8 }} className="h-full rounded-full bg-zest" /></div>
-                <p className="text-xs">₦3,000 left of your ₦10,000 budget</p></div>
-              <div className="rounded-full bg-zest py-2.5 text-center text-sm font-semibold text-white">Subscribe</div>
-            </motion.div>
-          ) : (
-            <motion.div key="pricing" initial={{ opacity: 0, x: 30 }} animate={{ opacity: 1, x: 0 }} exit={{ opacity: 0, x: -30 }} className="space-y-3">
-              <p className="font-brand text-lg font-semibold">Pricing</p><p className="text-xs">Example: one ₦2,500 meal a day</p>
-              {[['Daily', '1 day', '₦2,500', '12%'], ['Weekly', '7 days', '₦17,500', '35%'], ['Monthly', '30 days', '₦75,000', '100%']].map(([n, d, t, w], i) => (
-                <motion.div key={n} initial={{ opacity: 0, y: 14 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.15 + i * 0.15 }} className="rounded-2xl bg-white p-3">
-                  <div className="flex justify-between text-xs"><b>{n}</b><span>{d}</span></div><p className="font-brand text-xl font-semibold">{t}</p>
-                  <div className="mt-1 h-1.5 rounded-full bg-cream"><motion.div initial={{ width: 0 }} animate={{ width: w }} transition={{ delay: 0.5 + i * 0.15, duration: 0.7 }} className="h-full rounded-full bg-zest" /></div></motion.div>))}
-              <div className="rounded-2xl bg-plum p-3 text-xs text-white">Pick only the days you want. One transfer, verified by an admin.</div>
-              <div className="rounded-full bg-zest py-2.5 text-center text-sm font-semibold text-white">See full pricing</div>
-            </motion.div>)}
-        </AnimatePresence></div>
-        <div className="flex justify-between border-t border-plum/10 pt-2 text-[10px]">{['Browse', 'Meal plan', 'Pricing', 'Orders'].map((n, i) => <span key={n} className={(i === 1 && screen === 0) || (i === 2 && screen === 1) ? 'font-bold text-zest' : ''}>{n}</span>)}</div>
-      </div>
+    <div role="img" aria-label="A plate of jollof rice and chicken is uncovered, followed by the Zag24 logo" className="relative mx-auto flex aspect-square w-full max-w-sm items-center justify-center overflow-hidden rounded-[2rem] border border-white/15 bg-[#2a1145] shadow-2xl shadow-black/50">
+      <AnimatePresence mode="wait">
+        {!end ? (
+          <motion.div key={'plate' + run} className="w-[92%]" exit={{ opacity: 0, scale: 1.25 }} transition={{ duration: 0.7 }}><FoodPlate delay={run ? 0.5 : 2.4} /></motion.div>
+        ) : (
+          <motion.div key="logo" initial={{ opacity: 0, scale: 0.7 }} animate={{ opacity: 1, scale: 1 }} transition={{ duration: 1, ease: 'easeOut' }} className="flex flex-col items-center gap-4">
+            <Logo dark className="h-24" /><p className="text-sm text-white/70">Plan it. Pay once. Eat.</p>
+            <button onClick={() => setRun(run + 1)} className="ghost-dark">Play again</button>
+          </motion.div>)}
+      </AnimatePresence>
     </div>
   );
 }
@@ -60,14 +39,14 @@ export default function Home() {
   return (
     <MotionConfig reducedMotion="user">
       <SiteHeader />
-      <section className="dark-surface relative overflow-hidden"><div className="noise-grid pointer-events-none absolute inset-0" /><Backdrop />
+      <section className="dark-surface relative overflow-hidden"><div className="noise-grid pointer-events-none absolute inset-0" /><Backdrop /><FoodPlate className="pointer-events-none absolute -left-16 top-1/2 w-[46rem] max-w-none -translate-y-1/2 opacity-20" />
         <div className="relative mx-auto grid max-w-6xl items-center gap-12 px-5 py-20 md:grid-cols-2 md:py-28">
           <div><p className="mb-5 inline-flex items-center gap-2 rounded-full bg-white/5 px-3 py-1 text-xs font-medium text-white/80 ring-1 ring-white/15"><span className="h-1.5 w-1.5 rounded-full bg-zest" />A full food subscription: plan, pay once, eat</p>
             <h1 className="text-4xl leading-[1.1] text-white md:text-6xl">Your food subscription, <span className="text-grad">planned your way.</span></h1>
             <p className="my-6 max-w-md text-white/70">Choose the food you want, pick your days, and pay once. Order as many meals as you like, every day. Weekly, monthly and multiple meals cost less.</p>
             <div className="flex flex-wrap gap-3"><Link href="/register" className="cta">Start my subscription</Link><Link href="/register?role=vendor" className="ghost-dark">Open your online kitchen</Link></div>
             <ul className="mt-8 flex flex-wrap gap-x-6 gap-y-2 text-sm text-white/70">{['Pay once', 'Any number of meals', 'Buy more, pay less'].map((t) => <li key={t} className="flex items-center gap-1.5"><Check className="h-4 w-4 text-zest-light" />{t}</li>)}</ul></div>
-          <Phone />
+          <Story />
         </div></section>
 
       <section id="how" className="scroll-mt-16 bg-white py-24"><div className="mx-auto max-w-6xl px-5"><Head eyebrow="How it works" title="From plan to plate in three steps" />
@@ -79,7 +58,7 @@ export default function Home() {
         <Reveal delay={0.1}><div className="rounded-2xl border border-black/[0.06] bg-white p-6 shadow-lift"><p className="mb-4 text-sm font-semibold">Example: Jollof rice, ₦1,500 a plate</p>{[['1 to 4 meals', '₦1,500 each', null], ['5 to 9 meals', '₦1,455 each', '3% off'], ['10 to 19 meals', '₦1,425 each', '5% off'], ['20 or more', '₦1,380 each', '8% off']].map(([a, b, c]) => <div key={a} className="flex items-center justify-between border-t border-black/[0.06] py-3 text-sm"><span>{a}</span><span className="flex items-center gap-2"><b>{b}</b>{c && <span className="rounded-full bg-[#C9A24B]/15 px-2.5 py-0.5 text-xs font-semibold text-[#7A5C14]">{c}</span>}</span></div>)}<p className="mt-3 text-xs text-neutral-500">Sample prices. Each kitchen sets its own.</p></div></Reveal></div></section>
 
       <section id="plans" className="scroll-mt-16 bg-[#F4F5F8] py-24"><div className="mx-auto max-w-6xl px-5"><Head eyebrow="Meal plans" title="Choose how far ahead you plan" />
-        <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">{[['Daily', '1 day', 'One day sorted, for busy lecture days.'], ['Weekly', '7 days', 'Seven days of meals in one transfer.'], ['Monthly', '30 days', 'Thirty days planned around your allowance.'], ['Custom', 'Up to 62 days', 'Your own dates, such as exam period.']].map(([h, d, p], i) =>
+        <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">{[['Daily', '1 day', 'One day sorted, for the general public.'], ['Weekly', '7 days', 'Seven days of meals in one transfer.'], ['Monthly', '30 days', 'Thirty days planned around your budget.'], ['Custom', 'Up to 62 days', 'Your own dates, whenever you need them.']].map(([h, d, p], i) =>
           <Reveal key={h} delay={i * 0.08}><Link href="/register" className={`${card} block`}><p className="text-xs font-semibold text-zest">{d}</p><h3 className="mt-1 text-2xl">{h}</h3><p className="mt-2 text-sm text-neutral-600">{p}</p></Link></Reveal>)}</div>
         <p className="mt-8 text-center"><Link href="/pricing" className="ghost">Estimate your plan</Link></p></div></section>
 
