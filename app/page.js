@@ -4,27 +4,22 @@ import { useEffect, useState } from 'react';
 import { AnimatePresence, motion, MotionConfig } from 'framer-motion';
 import { CalendarDays, Check, ChefHat, ShoppingBag, SlidersHorizontal, Utensils, Wallet, Bell, Repeat } from 'lucide-react';
 import { SiteHeader, SiteFooter } from '@/components/Site';
-import Backdrop from '@/components/Backdrop';
 import { Logo } from '@/components/ui';
-import FoodPlate from '@/components/FoodPlate';
 
 const wrap = 'mx-auto max-w-6xl px-5 py-16';
 const title = 'mb-8 max-w-xl text-3xl md:text-4xl';
-/* Hero story: the background plate opens first, then this one, then the logo closes it. */
-function Story() {
-  const [run, setRun] = useState(0), [end, setEnd] = useState(false);
-  useEffect(() => { setEnd(false); const t = setTimeout(() => setEnd(true), run ? 4500 : 6500); return () => clearTimeout(t); }, [run]);
+/* The real customer dashboard screens, playing on their own. */
+function DashboardPreview() {
+  const [i, setI] = useState(0);
+  useEffect(() => { const t = setInterval(() => setI((n) => (n + 1) % 3), 3500); return () => clearInterval(t); }, []);
   return (
-    <div role="img" aria-label="A plate of jollof rice and chicken is uncovered, followed by the Zag24 logo" className="relative mx-auto flex aspect-square w-full max-w-sm items-center justify-center overflow-hidden rounded-[2rem] border border-white/15 bg-[#2a1145] shadow-2xl shadow-black/50">
-      <AnimatePresence mode="wait">
-        {!end ? (
-          <motion.div key={'plate' + run} className="w-[92%]" exit={{ opacity: 0, scale: 1.25 }} transition={{ duration: 0.7 }}><FoodPlate delay={run ? 0.5 : 2.4} /></motion.div>
-        ) : (
-          <motion.div key="logo" initial={{ opacity: 0, scale: 0.7 }} animate={{ opacity: 1, scale: 1 }} transition={{ duration: 1, ease: 'easeOut' }} className="flex flex-col items-center gap-4">
-            <Logo dark className="h-24" /><p className="text-sm text-white/70">Plan it. Pay once. Eat.</p>
-            <button onClick={() => setRun(run + 1)} className="ghost-dark">Play again</button>
-          </motion.div>)}
-      </AnimatePresence>
+    <div role="img" aria-label="Preview of the Zag24 customer dashboard" className="w-full overflow-hidden rounded-2xl border border-white/20 bg-[#0D0F14] shadow-2xl shadow-black/60">
+      <div className="flex gap-1.5 px-3 py-2">{[0, 1, 2].map((d) => <span key={d} className="h-2 w-2 rounded-full bg-white/30" />)}</div>
+      <div className="relative aspect-[55/36] bg-white">
+        <AnimatePresence initial={false}>
+          <motion.img key={i} src={`/dashboard-${i}.jpg`} alt="" className="absolute inset-0 h-full w-full" initial={{ opacity: 0, scale: 1.04 }} animate={{ opacity: 1, scale: 1 }} exit={{ opacity: 0 }} transition={{ duration: 0.8 }} />
+        </AnimatePresence>
+      </div>
     </div>
   );
 }
@@ -39,14 +34,16 @@ export default function Home() {
   return (
     <MotionConfig reducedMotion="user">
       <SiteHeader />
-      <section className="dark-surface relative overflow-hidden"><div className="noise-grid pointer-events-none absolute inset-0" /><Backdrop /><FoodPlate className="pointer-events-none absolute -left-16 top-1/2 w-[46rem] max-w-none -translate-y-1/2 opacity-20" />
+      <section className="dark-surface relative overflow-hidden"><div className="noise-grid pointer-events-none absolute inset-0" />
+        <video className="pointer-events-none absolute inset-0 h-full w-full object-cover" src="/hero.mp4" autoPlay muted loop playsInline aria-hidden="true" />
+        <div className="pointer-events-none absolute inset-0 bg-black/65" />
         <div className="relative mx-auto grid max-w-6xl items-center gap-12 px-5 py-20 md:grid-cols-2 md:py-28">
           <div><p className="mb-5 inline-flex items-center gap-2 rounded-full bg-white/5 px-3 py-1 text-xs font-medium text-white/80 ring-1 ring-white/15"><span className="h-1.5 w-1.5 rounded-full bg-zest" />A full food subscription: plan, pay once, eat</p>
             <h1 className="text-4xl leading-[1.1] text-white md:text-6xl">Your food subscription, <span className="text-grad">planned your way.</span></h1>
             <p className="my-6 max-w-md text-white/70">Choose the food you want, pick your days, and pay once. Order as many meals as you like, every day. Weekly, monthly and multiple meals cost less.</p>
             <div className="flex flex-wrap gap-3"><Link href="/register" className="cta">Start my subscription</Link><Link href="/register?role=vendor" className="ghost-dark">Open your online kitchen</Link></div>
             <ul className="mt-8 flex flex-wrap gap-x-6 gap-y-2 text-sm text-white/70">{['Pay once', 'Any number of meals', 'Buy more, pay less'].map((t) => <li key={t} className="flex items-center gap-1.5"><Check className="h-4 w-4 text-zest-light" />{t}</li>)}</ul></div>
-          <Story />
+          <DashboardPreview />
         </div></section>
 
       <section id="how" className="scroll-mt-16 bg-white py-24"><div className="mx-auto max-w-6xl px-5"><Head eyebrow="How it works" title="From plan to plate in three steps" />
