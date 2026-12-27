@@ -23,10 +23,9 @@ function Users({ role }) {
       : <button className="ghost" onClick={() => set(u, u.status === 'suspended' ? 'active' : 'suspended')}>{u.status === 'suspended' ? 'Restore' : 'Suspend'}</button>}</Row>)}</>;
 }
 function Payments() {
-  const [pays, reload] = useData('/payments');
-  if (!pays.length) return <Empty>No payment confirmations yet.</Empty>;
-  return pays.map((p) => <Row key={p.id} title={`${naira(p.amount)} from ${p.senderName}, ref ${p.reference} (${p.customerName})`} status={p.status}>
-    {p.status === 'pending' && <><button className="cta" onClick={() => api.patch('/payments/' + p.id, { status: 'verified' }).then(reload)}>Verify</button><button className="ghost" onClick={() => api.patch('/payments/' + p.id, { status: 'rejected' }).then(reload)}>Reject</button></>}</Row>);
+  const [pays] = useData('/payments');
+  if (!pays.length) return <Empty>No payments yet.</Empty>;
+  return pays.map((p) => <Row key={p.id} title={`${naira(p.amount)} from ${p.customerName}, ref ${p.reference}`} status={p.status} />);
 }
 function List({ path, label }) {
   const [list] = useData(path);

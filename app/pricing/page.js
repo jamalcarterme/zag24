@@ -6,7 +6,7 @@ import { SiteHeader, SiteFooter } from '@/components/Site';
 import { naira } from '@/components/ui';
 import { SERVICE_FEE_PCT } from '@/lib/site';
 
-const PERIODS = [['Daily', 1, 'One day sorted, for the general public.'], ['Weekly', 7, 'Seven days of meals in one transfer.'], ['Monthly', 30, 'Thirty days planned around your budget.'], ['Custom', 14, 'Your own dates, up to 62 days.']];
+const PERIODS = [['Daily', 1, 'One day sorted, for the general public.'], ['Weekly', 7, 'Seven days of meals in one payment.'], ['Monthly', 30, 'Thirty days planned around your budget.'], ['Custom', 14, 'Your own dates, up to 62 days.']];
 
 function Counter({ value }) {
   const [n, setN] = useState(value);
@@ -24,7 +24,7 @@ export default function Pricing() {
       <main className="bg-[#F4F5F8]">
         <section className="dark-surface text-white"><div className="mx-auto max-w-6xl px-5 pb-16 pt-16"><motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }}>
           <p className="mb-3 text-sm font-semibold text-zest">Pricing</p><h1 className="max-w-3xl text-4xl leading-tight md:text-6xl">Pay for the <span className="text-grad">meals you choose.</span></h1>
-          <p className="mt-5 max-w-xl text-white/70">Kitchens set their own meal prices. Pick a plan length, choose your meals and pay once by bank transfer.</p></motion.div></div></section>
+          <p className="mt-5 max-w-xl text-white/70">Kitchens set their own meal prices. Pick a plan length, choose your meals and pay once with Paystack.</p></motion.div></div></section>
 
         <section className="mx-auto grid max-w-6xl gap-4 px-5 py-8 sm:grid-cols-2 lg:grid-cols-4">{PERIODS.map(([h, d, p], i) => (
           <Reveal key={h} delay={i * 0.08}><motion.button whileHover={{ y: -6 }} onClick={() => setDays(d)} className={`h-full w-full rounded-2xl border border-black/[0.06] p-6 text-left shadow-card ${days === d ? 'bg-plum text-white' : 'bg-white'}`}>
@@ -36,7 +36,7 @@ export default function Pricing() {
               <label key={l} className="block text-sm"><span className="flex justify-between"><span>{l}</span><b>{f(v)}</b></span><input type="range" className="mt-2 w-full accent-[#2F5BEA]" min={min} max={max} step={step} value={v} onChange={(e) => set(Number(e.target.value))} /></label>)}</div>
           <div className="flex flex-col justify-center rounded-3xl bg-white p-6 text-plum"><p className="text-sm">{meals} meals at {naira(price)}</p>
             {fee > 0 && <p className="text-sm">Service fee ({SERVICE_FEE_PCT}%): {naira(fee)}</p>}
-            <p className="my-2 font-brand text-5xl font-bold"><Counter value={food + fee} /></p><p className="mb-5 text-sm">One transfer, verified by an admin before your meals are scheduled. Estimate only: real prices come from the kitchens you choose.</p>
+            <p className="my-2 font-brand text-5xl font-bold"><Counter value={food + fee} /></p><p className="mb-5 text-sm">One payment, confirmed by Paystack before your meals are scheduled. Estimate only: real prices come from the kitchens you choose.</p>
             <Link href="/register" className="cta text-center">Build this plan</Link></div></div></Reveal></section>
 
         <section className="mx-auto max-w-6xl px-5 py-12"><Reveal><h2 className="mb-8 text-3xl md:text-4xl">How you pay</h2></Reveal>

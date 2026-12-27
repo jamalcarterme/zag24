@@ -1,4 +1,5 @@
 'use client';
+import HeroVideo from '@/components/HeroVideo';
 import Link from 'next/link';
 import { useEffect, useState } from 'react';
 import { AnimatePresence, motion, MotionConfig } from 'framer-motion';
@@ -28,14 +29,14 @@ const Reveal = ({ children, className, delay = 0 }) => <motion.div initial={{ op
 const Head = ({ eyebrow, title, light }) => <Reveal className="mx-auto mb-12 max-w-2xl text-center"><p className="mb-3 text-sm font-semibold text-zest">{eyebrow}</p><h2 className={`text-3xl leading-tight md:text-5xl ${light ? 'text-white' : ''}`}>{title}</h2></Reveal>;
 const Icon = ({ I }) => <span className="mb-4 flex h-11 w-11 items-center justify-center rounded-xl bg-zag-grad text-white shadow-glow"><I className="h-5 w-5" /></span>;
 const card = 'h-full rounded-2xl border border-black/[0.06] bg-white p-6 shadow-card transition hover:-translate-y-1 hover:shadow-lift';
-const faqs = [['How do I pay?', 'Transfer to the Zag24 Moniepoint account shown at checkout, then submit your transfer reference.'], ['When does my plan start?', 'After an admin verifies your payment, your meals are scheduled for the dates you chose.'], ['Can I skip some days?', 'Yes. Leave any date empty and you only pay for the meals you pick.'], ['Who prepares the food?', 'Kitchens that have applied and been approved by Zag24.']];
+const faqs = [['How do I pay?', 'Pay securely with Paystack at checkout.'], ['When does my plan start?', 'Once your payment succeeds, your meals are scheduled for the dates you chose.'], ['Can I skip some days?', 'Yes. Leave any date empty and you only pay for the meals you pick.'], ['Who prepares the food?', 'Kitchens that have applied and been approved by Zag24.']];
 
 export default function Home() {
   return (
     <MotionConfig reducedMotion="user">
       <SiteHeader />
       <section className="dark-surface relative overflow-hidden"><div className="noise-grid pointer-events-none absolute inset-0" />
-        <video className="pointer-events-none absolute inset-0 h-full w-full object-cover" src="/hero.mp4" autoPlay muted loop playsInline aria-hidden="true" />
+        <HeroVideo />
         <div className="pointer-events-none absolute inset-0 bg-black/65" />
         <div className="relative mx-auto grid max-w-6xl items-center gap-12 px-5 py-20 md:grid-cols-2 md:py-28">
           <div><p className="mb-5 inline-flex items-center gap-2 rounded-full bg-white/5 px-3 py-1 text-xs font-medium text-white/80 ring-1 ring-white/15"><span className="h-1.5 w-1.5 rounded-full bg-zest" />A full food subscription: plan, pay once, eat</p>

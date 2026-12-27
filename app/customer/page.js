@@ -89,17 +89,13 @@ function Plan({ done, saved }) {
 }
 
 function Purchases({ kind }) {
-  const [list] = useData('/' + kind); const [payments, reload] = useData('/payments'); const [account, setAccount] = useState();
-  useEffect(() => { api.get('/payments/account').then(setAccount); }, []);
-  const pay = async (e, x) => { e.preventDefault(); await api.post('/payments', { ...Object.fromEntries(new FormData(e.target)), refType: kind, refId: x.id, amount: x.total }); reload(); };
+  const [list] = useData('/' + kind); const [, reload] = useData('/payments'); const [error, setError] = useState('');
+  const pay = async (x) => { setError(''); try { const { authorizationUrl } = await api.post('/payments', { refType: kind, refId: x.id }); window.location.assign(authorizationUrl); } catch (e) { setError(e.message); reload(); } };
   if (!list.length) return <Empty>{kind === 'orders' ? 'No orders yet.' : 'No meal plan yet.'}</Empty>;
   return <div className="space-y-3">{list.map((x) => {
-    const p = payments.find((p) => p.refId === x.id);
     return <article key={x.id} className="panel space-y-2"><div className="flex justify-between"><b>{naira(x.total)}</b><Badge s={x.status} /></div>
       {x.recipient?.name && <p className="text-xs">For {x.recipient.name}</p>}<ul className="text-sm">{x.items.map((i, n) => <li key={n}>{i.date || x.date} {i.qty || 1} × {i.name}{(i.time || x.time) && `, ${i.time || x.time}`}{i.listPrice > i.price && ` (${Math.round((1 - i.price / i.listPrice) * 100)}% off)`}</li>)}</ul>
-      {x.status === 'pending_payment' && (p?.status === 'pending' ? <p className="text-sm">Payment sent for verification.</p> :
-        <form onSubmit={(e) => pay(e, x)} className="space-y-2 rounded-xl bg-cream p-3 text-sm"><p>Transfer {naira(x.total)} to {account?.bank} {account?.accountNumber}, {account?.accountName}.</p>
-          <input className="field" name="senderName" placeholder="Sender’s account name" required /><input className="field" name="reference" placeholder="Transfer reference" required /><button className="cta">I have paid</button></form>)}
+      {x.status === 'pending_payment' && <div><button className="cta" onClick={() => pay(x)}>Pay {naira(x.total)} with Paystack</button>{error && <p role="alert" className="text-sm">{error}</p>}</div>}
     </article>; })}</div>;
 }
 
