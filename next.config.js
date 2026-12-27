@@ -3,8 +3,7 @@ const headers = [
   { key: 'X-Content-Type-Options', value: 'nosniff' },
   { key: 'Referrer-Policy', value: 'strict-origin-when-cross-origin' },
 ];
-const backend = (process.env.NEXT_PUBLIC_API_URL || '').replace(/\/+$/, '');
-const proxy = backend.startsWith('http');
+const backend = (process.env.API_URL || 'https://zag24-backend.onrender.com').replace(/\/+$/, '');
 
-module.exports = { poweredByHeader: false, env: { NEXT_PUBLIC_API_URL: proxy ? '/api' : backend },
-  async rewrites() { return proxy ? [{ source: '/api/:path*', destination: `${backend}/:path*` }] : []; }, async headers() { return [{ source: '/:path*', headers }]; } };
+module.exports = { poweredByHeader: false, env: { NEXT_PUBLIC_API_URL: '/api' },
+  async rewrites() { return [{ source: '/api/:path*', destination: `${backend}/:path*` }]; }, async headers() { return [{ source: '/:path*', headers }]; } };

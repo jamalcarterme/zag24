@@ -3,7 +3,7 @@ import { useCallback, useEffect, useRef, useState } from 'react';
 import { useRouter } from 'next/navigation';
 import { motion } from 'framer-motion';
 import { Activity, Bell, BookOpen, CalendarDays, ChefHat, LayoutDashboard, LogOut, Menu, Repeat, ShoppingBag, SlidersHorizontal, Store, Users, Utensils, Wallet, X, Percent, ClipboardList, User } from 'lucide-react';
-import { api, isMock } from '@/lib/api';
+import { api } from '@/lib/api';
 
 export const cn = (...c) => c.filter(Boolean).join(' ');
 export const naira = (n) => '₦' + Number(n || 0).toLocaleString('en-NG');
@@ -105,7 +105,7 @@ export function Shell({ role, tabs, children }) {
       {open && <div className="fixed inset-0 z-50 flex flex-col bg-plum-950 md:hidden"><div className="flex h-14 shrink-0 items-center justify-between px-4"><Logo dark className="h-9" /><button aria-label="Close menu" onClick={() => setOpen(false)} className="p-2 text-white"><X /></button></div><div className="min-h-0 flex-1 overflow-y-auto">{side}</div></div>}
       <div className="min-w-0">
         <div className="glass sticky top-0 z-20 hidden h-14 items-center justify-between border-b border-black/[0.05] px-8 md:flex">
-          <p className="text-sm text-neutral-500">Workspace <span className="mx-1.5 text-neutral-300">/</span> <span className="font-medium text-plum-900">{tab}</span>{isMock && <span className="ml-3 rounded-full bg-amber-50 px-2 py-0.5 text-xs text-amber-800">Demo data</span>}</p>
+          <p className="text-sm text-neutral-500">Workspace <span className="mx-1.5 text-neutral-300">/</span> <span className="font-medium text-plum-900">{tab}</span></p>
           <div className="flex items-center gap-4"><p className="text-xs text-neutral-500">{new Date().toLocaleDateString('en-NG', { weekday: 'long', day: 'numeric', month: 'long' })}</p><ProfileMenu user={user} onLogout={out} /></div></div>
         <main className="mx-auto max-w-[1180px] px-4 py-6 pb-24 sm:px-8 md:pb-8">
           <div className="mb-6"><h1 className="text-[26px]">{tab}</h1><p className="mt-1 text-sm text-neutral-500">Hi {user.name?.split(' ')[0]}, here is what is happening today.</p></div>

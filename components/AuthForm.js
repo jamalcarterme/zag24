@@ -4,7 +4,7 @@ import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import { motion } from 'framer-motion';
 import { Loader2 } from 'lucide-react';
-import { api, isMock } from '@/lib/api';
+import { api } from '@/lib/api';
 import { SiteHeader, SiteFooter } from './Site';
 import GoogleButton from './GoogleButton';
 import { SITE } from '@/lib/site';

@@ -28,7 +28,7 @@ Order status: pending_payment, confirmed, preparing, out_for_delivery, delivered
 ## Backend must enforce
 Role and ownership checks, server-side prices and totals (ignore client amounts), admin credentials from env (never in the frontend), password hashing, validation, parameterised SQL, upload checks, rate limiting, CSRF protection, CORS for the frontend origin, audit logs. Verifying a subscription payment creates one confirmed order per planned meal. Vendors see only their own paid orders.
 
-The demo mock is not secure and is for UI testing only.
+The site always uses the live backend set in next.config.js.
 
 ## Onboarding contract
 User objects include `onboarded` (boolean). Customers finish onboarding by PUT /me/preferences then PATCH /me {onboarded:true,campus,address}. Vendors PATCH /me {onboarded:true,phone,location,hours}. The backend must whitelist PATCH /me fields (never role or status).
