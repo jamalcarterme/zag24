@@ -26,4 +26,3 @@ h1,h2,h3{@apply font-brand font-semibold tracking-tight}
 .grid3{@apply grid gap-4 sm:grid-cols-2 lg:grid-cols-3}
 }
 
-.hero-video::-webkit-media-controls, .hero-video::-webkit-media-controls-start-playback-button, .hero-video::-webkit-media-controls-overlay-play-button { display: none !important; -webkit-appearance: none; }

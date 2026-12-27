@@ -1,5 +1,5 @@
 'use client';
-import HeroVideo from '@/components/HeroVideo';
+import GlobeBackdrop from '@/components/GlobeBackdrop';
 import Link from 'next/link';
 import { useEffect, useState } from 'react';
 import { AnimatePresence, motion, MotionConfig } from 'framer-motion';
@@ -36,8 +36,7 @@ export default function Home() {
     <MotionConfig reducedMotion="user">
       <SiteHeader />
       <section className="dark-surface relative overflow-hidden"><div className="noise-grid pointer-events-none absolute inset-0" />
-        <HeroVideo />
-        <div className="pointer-events-none absolute inset-0 bg-black/65" />
+        <GlobeBackdrop story />
         <div className="relative mx-auto grid max-w-6xl items-center gap-12 px-5 py-20 md:grid-cols-2 md:py-28">
           <div><p className="mb-5 inline-flex items-center gap-2 rounded-full bg-white/5 px-3 py-1 text-xs font-medium text-white/80 ring-1 ring-white/15"><span className="h-1.5 w-1.5 rounded-full bg-zest" />A full food subscription: plan, pay once, eat</p>
             <h1 className="text-4xl leading-[1.1] text-white md:text-6xl">Your food subscription, <span className="text-grad">planned your way.</span></h1>
