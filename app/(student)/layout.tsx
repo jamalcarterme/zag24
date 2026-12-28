@@ -2,6 +2,7 @@
 import { useRouter } from 'next/navigation';
 import { useEffect, useState } from 'react';
 import { BarChart3, BookOpen, Compass, CreditCard, FileText, LayoutDashboard, ListChecks, ListMusic, Music, Settings, Sparkles } from 'lucide-react';
+import Loader from '@/components/Loader';
 import Player from '@/components/Player';
 import Shell, { type Item } from '@/components/Shell';
 import { toast } from '@/components/Toast';
@@ -10,6 +11,6 @@ const NAV: Item[] = [['/dashboard', 'Dashboard', LayoutDashboard], ['/generate',
 export default function Layout({ children }: { children: React.ReactNode }) {
   const router = useRouter(); const [me, set] = useState<any>();
   useEffect(() => { api(EP.me).then(set).catch(e => { toast(`Please log in to continue. ${e.message}`, 'error'); router.replace('/login'); }); }, [router]);
-  if (!me) return <p className="p-8 text-mute">Loading your account</p>;
+  if (!me) return <div className="flex min-h-screen items-center justify-center p-8"><Loader text="Loading your account" /></div>;
   return <Shell items={NAV} name={me.user?.name} label="UNIFY MLP"><Player />{children}</Shell>;
 }

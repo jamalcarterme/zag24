@@ -1,4 +1,5 @@
 import './globals.css';
+import Busy from '@/components/Busy';
 import Toaster from '@/components/Toast';
 import { SITE } from '@/lib/site';
 const description = 'UNIFY MLP turns university lecture notes into educational songs, with quizzes and progress tracking.';
@@ -11,5 +12,5 @@ export const metadata = {
 export const viewport = { width: 'device-width', initialScale: 1, themeColor: '#ffffff' };
 export default function Root({ children }: { children: React.ReactNode }) {
   const ld = { '@context': 'https://schema.org', '@graph': [{ '@type': 'Organization', name: 'UNIFY MLP', url: SITE, logo: `${SITE}/icon-512.png` }, { '@type': 'WebSite', name: 'UNIFY MLP', url: SITE }] };
-  return <html lang="en-NG"><head><link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&family=Caveat:wght@600&family=Figtree:wght@400;600;800;900&display=swap" rel="stylesheet" /><script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(ld) }} /></head><body>{children}<Toaster /></body></html>;
+  return <html lang="en-NG"><head><link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&family=Caveat:wght@600&family=Figtree:wght@400;600;800;900&display=swap" rel="stylesheet" /><script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(ld) }} /></head><body>{children}<Toaster /><Busy /></body></html>;
 }

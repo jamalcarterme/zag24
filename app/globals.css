@@ -7,6 +7,8 @@ body{@apply bg-white text-ink;font-family:Figtree,system-ui,sans-serif}
 .card{@apply rounded-xl border border-neutral-200 bg-white p-5}
 .eq{transform-origin:bottom;animation:eq 1.1s ease-in-out infinite alternate}
 @keyframes eq{from{transform:scaleY(.2)}to{transform:scaleY(1)}}
+.ring-colors{stroke:#5B14E6;animation:ring-colors 3s linear infinite}
+@keyframes ring-colors{0%,100%{stroke:#5B14E6}25%{stroke:#170B66}50%{stroke:#8B5CF6}75%{stroke:#FFC20E}}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 .wrap{@apply mx-auto max-w-6xl px-5}
 .tile{@apply h-full rounded-2xl border border-black/5 bg-white p-6 text-indigo shadow-lg shadow-indigo/5 transition duration-300 hover:-translate-y-1 hover:shadow-xl}

@@ -1,6 +1,7 @@
 'use client';
 import { useCallback, useEffect, useState } from 'react';
 import { api } from '@/lib/api';
+import Loader from './Loader';
 export function useGet<T = any>(path: string) {
   const [data, set] = useState<T>(); const [error, setErr] = useState('');
   const load = useCallback(() => { setErr(''); api<T>(path).then(set).catch(e => setErr(e.message)); }, [path]);
@@ -9,7 +10,7 @@ export function useGet<T = any>(path: string) {
 }
 export function State({ error, data }: { error: string; data: unknown }) {
   if (error) return <p role="alert" className="card text-mute">{error}</p>;
-  return data ? null : <div className="h-24 animate-pulse rounded-lg bg-neutral-200" />;
+  return data ? null : <Loader text="Loading" />;
 }
 export function Table({ rows, onPlay }: { rows: any[]; onPlay?: boolean }) {
   if (!rows.length) return <p className="card text-mute">Nothing here yet.</p>;
