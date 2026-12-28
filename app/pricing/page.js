@@ -40,7 +40,7 @@ export default function Pricing() {
             <Link href="/register" className="cta text-center">Build this plan</Link></div></div></Reveal></section>
 
         <section className="mx-auto max-w-6xl px-5 py-12"><Reveal><h2 className="mb-8 text-3xl md:text-4xl">How you pay</h2></Reveal>
-          <div className="grid gap-4 md:grid-cols-3">{[['Choose', 'Pick meals for each date and see your total.'], ['Transfer', 'Send the total to the Moniepoint account shown at checkout.'], ['Verified', 'Submit your reference. Once an admin verifies it, your plan goes live.']].map(([h, p], i) =>
+          <div className="grid gap-4 md:grid-cols-3">{[['Choose', 'Pick meals for each date and see your total.'], ['Pay', 'Pay the total securely with Paystack: card, bank transfer or USSD.'], ['Confirmed', 'Paystack confirms your payment and your plan goes live automatically.']].map(([h, p], i) =>
             <Reveal key={h} delay={i * 0.1}><div className="h-full rounded-2xl border border-black/[0.06] bg-white p-7 shadow-card"><span className="font-brand text-5xl font-bold text-zest">0{i + 1}</span><h3 className="mt-3 text-xl">{h}</h3><p className="mt-1 text-sm">{p}</p></div></Reveal>)}</div></section>
       </main>
       <SiteFooter />

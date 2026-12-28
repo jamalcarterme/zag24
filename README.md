@@ -3,9 +3,10 @@ Run: `npm install && npm run dev`, then open http://localhost:3000 (Node 18.17+)
 
 Routes: / (home), /login, /register, /onboarding (first-login questionnaire), /customer, /vendor, /admin.
 
-Demo logins (any 8+ character password): vendor@demo.test, admin@demo.test. Register to create customers or new vendors.
-
-To use a real backend, copy .env.example to .env.local and set NEXT_PUBLIC_API_URL.
+## Configuration
+- `API_URL`: backend address (default https://zag24-backend.onrender.com). The site calls it through `/api`.
+- `NEXT_PUBLIC_GOOGLE_CLIENT_ID` (optional): must match the backend `GOOGLE_CLIENT_ID`. Add your site addresses to "Authorized JavaScript origins" in Google Cloud.
+- Payments use Paystack and are configured on the backend.
 
 ## API contract (JSON, httpOnly cookie session, errors as {message})
 - POST /auth/register {name,email,password,role: customer|vendor} -> user
@@ -16,8 +17,7 @@ To use a real backend, copy .env.example to .env.local and set NEXT_PUBLIC_API_U
 - POST /uploads (multipart "file") -> {url}
 - GET|POST /orders {items:[{mealId}],address}; PATCH /orders/:id {status}
 - GET|POST /subscriptions {type,start,end,address,items:[{date,slot: Breakfast|Lunch|Dinner,mealId}]}
-- GET /payments/account -> {bank,accountName,accountNumber}
-- GET|POST /payments {refType: orders|subscriptions,refId,amount,senderName,reference}; PATCH /payments/:id {status: verified|rejected}
+- GET /payments; POST /payments {refType: orders|subscriptions,refId} -> {authorizationUrl}; GET /payments/verify/:reference
 - GET /notifications
 - GET /admin/users; PATCH /admin/users/:id {status}; GET /admin/audit-logs
 
@@ -27,8 +27,6 @@ Order status: pending_payment, confirmed, preparing, out_for_delivery, delivered
 
 ## Backend must enforce
 Role and ownership checks, server-side prices and totals (ignore client amounts), admin credentials from env (never in the frontend), password hashing, validation, parameterised SQL, upload checks, rate limiting, CSRF protection, CORS for the frontend origin, audit logs. Verifying a subscription payment creates one confirmed order per planned meal. Vendors see only their own paid orders.
-
-The site always uses the live backend set in next.config.js.
 
 ## Onboarding contract
 User objects include `onboarded` (boolean). Customers finish onboarding by PUT /me/preferences then PATCH /me {onboarded:true,campus,address}. Vendors PATCH /me {onboarded:true,phone,location,hours}. The backend must whitelist PATCH /me fields (never role or status).

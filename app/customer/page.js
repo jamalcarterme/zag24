@@ -41,6 +41,7 @@ function Menu({ saved, done }) {
       <label className="text-xs">Deliver on<input type="date" className="field" min={day(0)} value={date} onChange={(e) => setDate(e.target.value)} /></label></div>
     <Recipient r={r} setR={setR} />
     {msg && <p role="status" className="panel text-sm">{msg}</p>}
+    {!meals.some((m) => m.available && vendorOf(m)?.deliveryTimes?.length) && <Empty>No meals are available right now. Please check back soon.</Empty>}
     <div className="grid3">{meals.filter((m) => m.available && vendorOf(m)?.deliveryTimes?.length && m.name.toLowerCase().includes(q.toLowerCase()) && (!vf || m.vendorName === vf)).map((m) => {
       const v = vendorOf(m), n = qty[m.id] || 1, pct = pctFor(v, n), at = activeTier(v, n), nt = nextTier(v, n);
       return <article key={m.id} className="panel space-y-2"><MealArt m={m} /><h3>{m.name}</h3><p className="text-sm">{m.description}</p><p className="text-xs">{m.vendorName}</p><TierNote v={v} />

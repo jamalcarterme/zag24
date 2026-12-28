@@ -19,7 +19,7 @@ function Users({ role }) {
   if (!all.length) return <Empty>No accounts yet.</Empty>;
   const list = all.filter((u) => (u.name + u.email).toLowerCase().includes(q.toLowerCase()));
   return <><input className="field mb-3 max-w-sm" placeholder="Search by name or email" value={q} onChange={(e) => setQ(e.target.value)} />{list.map((u) => <Row key={u.id} title={`${u.name} (${u.email})${role === 'vendor' ? (u.contractAcceptedAt ? ' · contract signed' : ' · contract not signed') : ''}`} status={u.status}>
-    {role === 'vendor' ? <>{u.status !== 'approved' && <button className="cta" onClick={() => set(u, 'approved')}>Approve</button>}{u.status !== 'rejected' && <button className="ghost" onClick={() => set(u, 'rejected')}>Reject</button>}</>
+    {role === 'vendor' ? <>{u.status !== 'approved' && <button className="cta" onClick={() => set(u, 'approved')}>Approve</button>}{u.status !== 'rejected' && <button className="ghost" onClick={() => set(u, 'rejected')}>Reject</button>}{u.status === 'approved' && <button className="ghost" onClick={() => set(u, 'suspended')}>Suspend</button>}</>
       : <button className="ghost" onClick={() => set(u, u.status === 'suspended' ? 'active' : 'suspended')}>{u.status === 'suspended' ? 'Restore' : 'Suspend'}</button>}</Row>)}</>;
 }
 function Payments() {

@@ -26,7 +26,7 @@ function Kitchen({ user }) {
 function Earnings({ user }) {
   const [orders] = useData('/orders'), [meals] = useData('/meals');
   const done = orders.filter((o) => o.status === 'delivered');
-  const stats = [['Open orders', orders.length - done.length], ['Delivered', done.length], ['Earnings', naira(done.reduce((s, o) => s + o.total, 0))], ['Meals listed', meals.filter((m) => m.vendorId === user.id).length]];
+  const stats = [['Open orders', orders.filter((o) => !['delivered', 'rejected'].includes(o.status)).length], ['Delivered', done.length], ['Earnings', naira(done.reduce((s, o) => s + o.total, 0))], ['Meals listed', meals.filter((m) => m.vendorId === user.id).length]];
   return <div className="grid3">{stats.map(([k, x]) => <Stat key={k} label={k} value={x} />)}</div>;
 }
 
@@ -41,7 +41,7 @@ function Contract({ user, onDone }) {
       {signed ? <p className="rounded-xl bg-emerald-50 p-3 text-sm text-emerald-800">Signed by {user.contractSignedName} on {new Date(user.contractAcceptedAt).toLocaleDateString()}.</p> : <>
         <label className="flex gap-2 text-sm"><input type="checkbox" checked={agree} onChange={(e) => setAgree(e.target.checked)} className="mt-1 accent-[#2F5BEA]" />I have read and agree to this agreement, including that I am solely responsible for delivering orders on time.</label>
         <input className="field" placeholder="Type your full name to sign" value={name} onChange={(e) => setName(e.target.value)} />
-        <button className="cta" disabled={!agree || name.trim().length < 3 || busy} onClick={sign}>Accept and continue</button></>}
+        <button className="cta" disabled={!agree || name.trim().length < 3 || busy} onClick={sign}>Accept and continue</button>{(!agree || name.trim().length < 3) && <p className="text-sm text-amber-800">Tick the box and type your full name (at least 3 letters) to continue.</p>}</>}
     </div>
   );
 }
