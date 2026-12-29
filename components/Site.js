@@ -30,7 +30,7 @@ export function SiteFooter() {
     <footer className="dark-surface text-white/60"><div className="relative overflow-hidden border-b border-white/10"><Backdrop /><p className="relative mx-auto max-w-6xl px-5 py-14 font-brand text-2xl font-semibold text-white md:text-4xl">Food, planned better.</p></div><div className="mx-auto max-w-6xl px-5 py-14">
       <div className="grid gap-10 md:grid-cols-[1.5fr_1fr_1fr_1fr]"><div><Logo dark className="h-12" /><p className="mt-4 max-w-xs text-sm">Plan your meals, manage your food budget and order from approved kitchens.</p></div>
         {col('Product', [['/pricing', 'Pricing'], ['/#how', 'How it works'], ['/#plans', 'Meal plans']])}
-        {col('Get started', [['/login', 'Log in'], ['/register', 'Sign up'], ['/register?role=vendor', 'Open a kitchen']])}
+        {col('Get started', [['/login', 'Log in'], ['/register', 'Sign up'], ['/register?role=vendor', 'Open a kitchen'], ['/register?role=rider', 'Ride with us']])}
         {col('Legal', [['/privacy', 'Privacy Policy'], ['/terms', 'Terms and Conditions']])}</div>
       <p className="mt-12 border-t border-white/10 pt-6 text-xs">© {SITE.year} {SITE.company}. All rights reserved.</p></div></footer>
   );

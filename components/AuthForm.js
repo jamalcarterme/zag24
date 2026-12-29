@@ -14,7 +14,7 @@ const Field = ({ label, children }) => <label className="block"><span className=
 export default function AuthForm({ register }) {
   const router = useRouter();
   const [role, setRole] = useState('customer'), [show, setShow] = useState(false), [error, setError] = useState(''), [busy, setBusy] = useState(false);
-  useEffect(() => { if (new URLSearchParams(location.search).get('role') === 'vendor') setRole('vendor'); }, []);
+  useEffect(() => { if (new URLSearchParams(location.search).get('role') === 'vendor') setRole('vendor'); if (location.search.includes('role=rider')) setRole('rider'); }, []);
   const route = (u) => router.push(u.role !== 'admin' && !u.onboarded ? '/onboarding' : '/' + u.role);
   async function submit(e) {
     e.preventDefault(); setError(''); setBusy(true);
@@ -29,7 +29,7 @@ export default function AuthForm({ register }) {
           <h1 className="text-2xl">{register ? 'Create your account' : 'Welcome back'}</h1>
           <p className="mt-1.5 text-sm text-neutral-500">{register ? 'Plan your meals in about a minute.' : 'Log in to your Zag24 dashboard.'}</p>
           <div className="mt-6 space-y-4">
-            {register && <div role="radiogroup" aria-label="Account type" className="grid grid-cols-2 gap-2">{[['customer', 'I want to eat'], ['vendor', 'I cook and sell food']].map(([r, l]) =>
+            {register && <div role="radiogroup" aria-label="Account type" className="grid grid-cols-3 gap-2">{[['customer', 'I want to eat'], ['vendor', 'I cook and sell food'], ['rider', 'I deliver food']].map(([r, l]) =>
               <button type="button" key={r} role="radio" aria-checked={role === r} onClick={() => setRole(r)} className={`rounded-xl border-2 p-3 text-sm font-medium transition ${role === r ? 'border-zest bg-zest/5' : 'border-black/10'}`}>{l}</button>)}</div>}
             <GoogleButton role={role} text={register ? 'signup_with' : 'signin_with'} onDone={route} onError={setError} />
             <div className="flex items-center gap-3 text-xs text-neutral-400"><span className="h-px flex-1 bg-black/10" />or continue with email<span className="h-px flex-1 bg-black/10" /></div>

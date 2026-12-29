@@ -3,6 +3,7 @@ import { useState } from 'react';
 import { X } from 'lucide-react';
 import { api } from '@/lib/api';
 import { MAX_DISCOUNT, tiers } from '@/lib/discount';
+import MapPicker from './MapPicker';
 import { useData, naira, Empty, MealArt } from './ui';
 
 const SLOTS = ['8:00 AM', '10:00 AM', '12:00 PM', '1:00 PM', '2:00 PM', '4:00 PM', '6:00 PM', '8:00 PM'];
@@ -74,4 +75,12 @@ export function DeliverySettings({ owner, save, onDone }) {
       <button className="cta" disabled={!sel.length} onClick={submit}>Save delivery times</button>{saved && <p role="status" className="text-sm">Saved.</p>}
     </div>
   );
+}
+
+export function DeliveryPlace({ owner, save }) {
+  const [geo, setGeo] = useState(owner.geo?.lat ? owner.geo : null), [fees, setFees] = useState({ near: 300, mid: 500, far: 800, ...owner.deliveryFees }), [ok, setOk] = useState(false);
+  return <div className="panel max-w-xl space-y-3"><h2 className="text-lg">Kitchen location and delivery fees (required)</h2>
+    <MapPicker label="Where riders pick up" value={geo} onChange={(g) => { setGeo(g); setOk(false); }} />
+    {[['near', 'Up to 1.5 km'], ['mid', '1.5 to 3 km'], ['far', 'Over 3 km, up to 20 km']].map(([k, l]) => <label key={k} className="block text-sm">{l} (₦)<input type="number" min="0" className="field" value={fees[k]} onChange={(e) => { setFees({ ...fees, [k]: e.target.value }); setOk(false); }} /></label>)}
+    <button type="button" className="cta" disabled={!geo} onClick={async () => { await save({ geo, deliveryFees: fees }); setOk(true); }}>Save location and fees</button>{ok && <p role="status" className="text-sm">Saved.</p>}</div>;
 }

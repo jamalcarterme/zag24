@@ -47,8 +47,8 @@ export function Notes() {
   return list.length ? <div className="space-y-2">{list.map((n) => <p key={n.id} className="panel text-sm">{n.text}<span className="block text-xs opacity-60">{new Date(n.at).toLocaleString()}</span></p>)}</div> : <Empty>No notifications yet.</Empty>;
 }
 
-const ICONS = { Order: ShoppingBag, 'My orders': ClipboardList, Account: User, 'My kitchen': ChefHat, Earnings: Wallet, Overview: LayoutDashboard, Browse: Utensils, Kitchens: Store, 'Meal plan': CalendarDays, Orders: ShoppingBag, Subscriptions: Repeat, Notifications: Bell, Preferences: SlidersHorizontal, Menu: BookOpen, Menus: BookOpen, Discounts: Percent, Kitchen: ChefHat, Payments: Wallet, Vendors: Store, Customers: Users, Activity };
-const AREA = { customer: 'Customer', vendor: 'Kitchen', admin: 'Admin' };
+const ICONS = { Order: ShoppingBag, Deliveries: ShoppingBag, 'My deliveries': ClipboardList, Riders: Users, 'My orders': ClipboardList, Account: User, 'My kitchen': ChefHat, Earnings: Wallet, Overview: LayoutDashboard, Browse: Utensils, Kitchens: Store, 'Meal plan': CalendarDays, Orders: ShoppingBag, Subscriptions: Repeat, Notifications: Bell, Preferences: SlidersHorizontal, Menu: BookOpen, Menus: BookOpen, Discounts: Percent, Kitchen: ChefHat, Payments: Wallet, Vendors: Store, Customers: Users, Activity };
+const AREA = { customer: 'Customer', vendor: 'Kitchen', rider: 'Rider', admin: 'Admin' };
 
 function ProfileMenu({ user, onLogout }) {
   const [open, setOpen] = useState(false); const ref = useRef(null);
